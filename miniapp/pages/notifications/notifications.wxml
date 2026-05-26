@@ -1,0 +1,52 @@
+<view class="notify-page">
+  <!-- 顶部统计栏 -->
+  <view class="stats-bar" wx:if="{{total > 0}}">
+    <text class="total-hint">共 {{total}} 条通知</text>
+    <text class="mark-read" bindtap="onMarkAllRead">全部标为已读</text>
+  </view>
+
+  <!-- 通知列表 -->
+  <scroll-view class="notify-list" scroll-y="true" bindscrolltolower="onReachBottom">
+    <block wx:if="{{notifications.length > 0}}">
+      <view 
+        class="notify-card {{item.is_read ? 'read' : 'unread'}}"
+        wx:for="{{notifications}}"
+        wx:key="id"
+        bindtap="onNotifyTap"
+        data-id="{{item.id}}"
+        data-type="{{item.type}}"
+        data-related-id="{{item.related_id}}">
+        
+        <!-- 类型图标 -->
+        <view class="notify-icon icon-{{item.type}}">
+          <text>{{item.type_icon}}</text>
+        </view>
+
+        <!-- 内容 -->
+        <view class="notify-content">
+          <view class="notify-header">
+            <text class="notify-title">{{item.title}}</text>
+            <text class="notify-time">{{item.created_at}}</text>
+          </view>
+          <text class="notify-body">{{item.content}}</text>
+          <view class="unread-dot" wx:if="{{!item.is_read}}"></view>
+        </view>
+      </view>
+
+      <!-- 加载更多 -->
+      <view class="loading-more" wx:if="{{loading}}">
+        <text>加载中...</text>
+      </view>
+      <view class="no-more" wx:elif="{{!hasMore}}">
+        <text>— 没有更多了 —</text>
+      </view>
+    </block>
+
+    <!-- 空状态 -->
+    <view wx:if="{{!loading && notifications.length === 0}}" class="empty-state">
+      <text class="empty-icon">🔔</text>
+      <text class="empty-text">暂无通知</text>
+      <text class="empty-hint">有新的任务动态会在这里显示</text>
+    </view>
+  </scroll-view>
+</view>

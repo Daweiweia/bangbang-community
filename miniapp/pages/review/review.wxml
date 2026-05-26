@@ -1,0 +1,100 @@
+<view class="review-page">
+  <!-- 顶部标题 -->
+  <view class="header">
+    <text class="header-title">服务评价</text>
+    <text class="header-sub">给对方的的服务打分</text>
+  </view>
+
+  <!-- 被评价者信息 -->
+  <view class="reviewee-card">
+    <image class="reviewee-avatar" src="{{reviewee.avatar_url || '/assets/default-avatar.png'}}" />
+    <view class="reviewee-info">
+      <text class="reviewee-name">{{reviewee.nickname || '用户'}}</text>
+      <text class="reviewee-task">任务：{{taskTitle}}</text>
+    </view>
+  </view>
+
+  <!-- 评分维度 -->
+  <view class="rating-section">
+    <!-- 综合评分 -->
+    <view class="rating-item main-rating">
+      <text class="rating-label">综合评分</text>
+      <view class="star-row">
+        <block wx:for="{{5}}" wx:key="index">
+          <text 
+            class="star {{index < overallRating ? 'active' : ''}}" 
+            bindtap="onOverallTap"
+            data-index="{{index + 1}}">★</text>
+        </block>
+        <text class="rating-desc">{{overallText}}</text>
+      </view>
+    </view>
+
+    <view class="divider"></view>
+
+    <!-- 准时性 -->
+    <view class="rating-item">
+      <view class="rating-item-header">
+        <text class="rating-label">准时性</text>
+        <view class="star-row small">
+          <block wx:for="{{5}}" wx:key="index">
+            <text 
+              class="star small {{index < punctuality ? 'active' : ''}}" 
+              bindtap="onPunctualityTap"
+              data-index="{{index + 1}}">★</text>
+          </block>
+        </view>
+      </view>
+    </view>
+
+    <!-- 完成度 -->
+    <view class="rating-item">
+      <view class="rating-item-header">
+        <text class="rating-label">完成度</text>
+        <view class="star-row small">
+          <block wx:for="{{5}}" wx:key="index">
+            <text 
+              class="star small {{index < completeness ? 'active' : ''}}" 
+              bindtap="onCompletenessTap"
+              data-index="{{index + 1}}">★</text>
+          </block>
+        </view>
+      </view>
+    </view>
+
+    <!-- 服务态度 -->
+    <view class="rating-item">
+      <view class="rating-item-header">
+        <text class="rating-label">服务态度</text>
+        <view class="star-row small">
+          <block wx:for="{{5}}" wx:key="index">
+            <text 
+              class="star small {{index < attitude ? 'active' : ''}}" 
+              bindtap="onAttitudeTap"
+              data-index="{{index + 1}}">★</text>
+          </block>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 文字评价 -->
+  <view class="comment-section">
+    <text class="comment-label">文字评价（选填）</text>
+    <textarea 
+      class="comment-input" 
+      placeholder="分享你的服务体验，帮助其他用户了解这位伙伴..."
+      maxlength="200"
+      bindinput="onCommentInput"
+      value="{{content}}" />
+    <text class="char-count">{{content.length}}/200</text>
+  </view>
+
+  <!-- 提交按钮 -->
+  <view class="action-section">
+    <button class="submit-btn {{submitting ? 'disabled' : ''}}" bindtap="onSubmit" disabled="{{submitting}}">
+      <text wx:if="{{!submitting}}">提交评价</text>
+      <text wx:else>提交中...</text>
+    </button>
+  </view>
+</view>

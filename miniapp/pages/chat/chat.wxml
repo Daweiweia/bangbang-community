@@ -1,0 +1,14 @@
+<view class="container">
+  <scroll-view class="message-list" scroll-y="true">
+    <block wx:for="{{messages}}" wx:key="id">
+      <view class="message {{item.from_user_id === userId ? 'mine' : 'other'}}">
+        <text>{{item.content}}</text>
+      </view>
+    </block>
+  </scroll-view>
+  
+  <view class="input-bar">
+    <input value="{{inputValue}}" bindinput="onInput" placeholder="输入消息..." />
+    <button bindtap="onSend">发送</button>
+  </view>
+</view>

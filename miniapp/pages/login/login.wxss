@@ -1,0 +1,148 @@
+.login-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 50%, #a5d6a7 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 背景装饰圆圈 */
+.bg-decoration {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+.circle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+}
+.circle-1 {
+  width: 300rpx;
+  height: 300rpx;
+  top: -100rpx;
+  right: -80rpx;
+  background: rgba(0,200,83,0.1);
+}
+.circle-2 {
+  width: 200rpx;
+  height: 200rpx;
+  top: 200rpx;
+  left: -60rpx;
+  background: rgba(0,200,83,0.08);
+}
+.circle-3 {
+  width: 150rpx;
+  height: 150rpx;
+  bottom: 300rpx;
+  right: 50rpx;
+  background: rgba(0,200,83,0.1);
+}
+
+/* Logo区域 */
+.logo-section {
+  margin-top: 180rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.logo-wrapper {
+  width: 160rpx;
+  height: 160rpx;
+  background: #fff;
+  border-radius: 40rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0,200,83,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24rpx;
+}
+.logo-icon {
+  font-size: 80rpx;
+}
+.app-name {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #1b5e20;
+  margin-bottom: 12rpx;
+}
+.app-slogan {
+  font-size: 26rpx;
+  color: #388e3c;
+  letter-spacing: 2rpx;
+}
+
+/* 登录说明 */
+.desc-section {
+  margin-top: 80rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+  align-items: center;
+}
+.desc-item {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  background: rgba(255,255,255,0.7);
+  padding: 20rpx 40rpx;
+  border-radius: 50rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.06);
+}
+.desc-icon {
+  font-size: 32rpx;
+}
+.desc-text {
+  font-size: 26rpx;
+  color: #2e7d32;
+}
+
+/* 登录按钮 */
+.action-section {
+  position: absolute;
+  bottom: 120rpx;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24rpx;
+}
+.login-btn {
+  width: 600rpx;
+  height: 96rpx;
+  background: #00C853;
+  color: #fff;
+  font-size: 34rpx;
+  font-weight: 600;
+  border-radius: 48rpx;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 32rpx rgba(0,200,83,0.4);
+}
+.login-btn::after {
+  border: none;
+}
+.login-btn.loading {
+  background: #a5d6a7;
+  box-shadow: none;
+}
+.loading-icon {
+  width: 40rpx;
+  height: 40rpx;
+}
+.agreement-hint {
+  font-size: 22rpx;
+  color: #558b2f;
+  text-align: center;
+}
+.link {
+  color: #00C853;
+}

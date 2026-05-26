@@ -1,0 +1,120 @@
+<view class="page">
+  <!-- 顶部背景 -->
+  <view class="header">
+    <text class="header-title">发布任务</text>
+    <text class="header-subtitle">描述清晰更容易被接单哦~</text>
+  </view>
+
+  <!-- 表单区域 -->
+  <view class="form-content">
+    <!-- 基本信息卡片 -->
+    <view class="card">
+      <view class="card-header">
+        <text class="section-title">📋 基本信息</text>
+      </view>
+      
+      <!-- 分类选择 -->
+      <view class="form-item">
+        <text class="form-label">任务分类 *</text>
+        <picker mode="selector" range="{{categories}}" range-key="name" bindchange="onCategoryChange">
+          <view class="picker-show">
+            <text class="{{formData.category_id ? 'has-value' : 'placeholder'}}">
+              {{selectedCategoryName || '请选择分类'}}
+            </text>
+            <text class="arrow">›</text>
+          </view>
+        </picker>
+      </view>
+
+      <!-- 任务标题 -->
+      <view class="form-item">
+        <text class="form-label">任务标题 *</text>
+        <input class="input-field" placeholder="简要描述任务，如：帮我取个快递" value="{{formData.title}}" bindinput="onTitleInput" maxlength="60" />
+        <view class="input-hint">{{formData.title.length || 0}}/60</view>
+      </view>
+
+      <!-- 悬赏金额 -->
+      <view class="form-item">
+        <text class="form-label">悬赏金额 *</text>
+        <view class="price-input-wrapper">
+          <text class="money-symbol">¥</text>
+          <input class="price-input" type="digit" placeholder="0.00" value="{{formData.price}}" bindinput="onPriceInput" />
+        </view>
+        <view class="input-hint">建议金额 5-100 元</view>
+      </view>
+    </view>
+
+    <!-- 位置卡片 -->
+    <view class="card">
+      <view class="card-header">
+        <text class="section-title">📍 位置信息</text>
+      </view>
+      
+      <view class="form-item">
+        <text class="form-label">任务地点</text>
+        <view class="location-input-wrapper">
+          <input class="input-field location-input" placeholder="点击下方地图选择位置" value="{{formData.location}}" bindinput="onLocationInput" disabled="{{true}}" />
+          <view class="location-btn" bindtap="chooseLocation">
+            <text>📍</text>
+            <text class="btn-text">选择位置</text>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 地图 -->
+      <view class="map-container" wx:if="{{showMap || formData.latitude}}">
+        <map 
+          class="map"
+          latitude="{{latitude}}" 
+          longitude="{{longitude}}" 
+          scale="{{scale}}"
+          markers="{{markers}}"
+          enable-scroll="0"
+          enable-zoom="0"
+        />
+        <view class="map-hint">点击地图可调整位置</view>
+      </view>
+      
+      <view class="map-placeholder" wx:else bindtap="chooseLocation">
+        <text class="placeholder-icon">🗺️</text>
+        <text class="placeholder-text">点击选择任务位置</text>
+        <text class="placeholder-hint">位置越精确，接单者越容易找到</text>
+      </view>
+    </view>
+
+    <!-- 详细描述卡片 -->
+    <view class="card">
+      <view class="card-header">
+        <text class="section-title">📝 详细描述</text>
+      </view>
+      
+      <textarea class="textarea-field" placeholder="详细说明任务要求，让接单者更清楚了解..." value="{{formData.description}}" bindinput="onDescInput" maxlength="500" />
+      <view class="textarea-hint">{{formData.description.length || 0}}/500</view>
+    </view>
+
+    <!-- 图片上传卡片 -->
+    <view class="card">
+      <view class="card-header">
+        <text class="section-title">🖼️ 相关图片（可选）</text>
+      </view>
+      
+      <view class="images-upload">
+        <view class="image-list">
+          <view wx:for="{{images}}" wx:key="index" class="image-item">
+            <image src="{{item}}" mode="aspectFill" />
+            <view class="remove-btn" bindtap="removeImage" data-index="{{index}}">×</view>
+          </view>
+          <view class="add-image-btn" bindtap="chooseImage" wx:if="{{images.length < 9}}">
+            <text class="add-icon">+</text>
+            <text class="add-text">添加图片</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 发布按钮 -->
+    <button class="submit-btn" bindtap="submit" loading="{{loading}}">
+      <text class="btn-text">立即发布</text>
+    </button>
+  </view>
+</view>

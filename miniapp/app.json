@@ -1,0 +1,51 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/index/index",
+    "pages/review/review",
+    "pages/notifications/notifications",
+    "pages/admin/admin",
+    "pages/task-detail/task-detail",
+    "pages/publish-task/publish-task",
+    "pages/my-tasks/my-tasks",
+    "pages/my-orders/my-orders",
+    "pages/profile/profile",
+    "pages/chat/chat",
+    "pages/category-list/category-list"
+  ],
+  "window": {
+    "navigationBarTitleText": "帮帮社区",
+    "navigationBarBackgroundColor": "#00C853",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f5f5f5"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#00C853",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/my-tasks/my-tasks",
+        "text": "我的任务"
+      },
+      {
+        "pagePath": "pages/my-orders/my-orders",
+        "text": "订单"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的"
+      }
+    ]
+  },
+  "networkTimeout": {
+    "request": 10000,
+    "downloadFile": 10000
+  },
+  "debug": true
+}

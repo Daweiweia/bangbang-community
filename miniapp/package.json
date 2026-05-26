@@ -1,0 +1,9 @@
+{
+  "name": "community-helper",
+  "version": "1.0.0",
+  "description": "社区互助接单平台小程序",
+  "main": "src/app.js",
+  "dependencies": {
+    "miniprogram-api-promise": "^1.0.4"
+  }
+}

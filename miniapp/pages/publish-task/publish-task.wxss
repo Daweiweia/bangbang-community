@@ -1,0 +1,322 @@
+/* 发布任务页面样式 */
+.page {
+  min-height: 100vh;
+  background: #F7F9FC;
+}
+
+/* 顶部背景 */
+.header {
+  background: linear-gradient(135deg, #00C853 0%, #00E676 50%, #69F0AE 100%);
+  padding: 48rpx 32rpx;
+}
+
+.header-title {
+  display: block;
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #fff;
+  margin-bottom: 8rpx;
+}
+
+.header-subtitle {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* 表单区域 */
+.form-content {
+  padding: 24rpx 32rpx;
+}
+
+/* 卡片样式 */
+.card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.03);
+}
+
+.card-header {
+  margin-bottom: 28rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+/* 表单项 */
+.form-item {
+  margin-bottom: 28rpx;
+}
+
+.form-item:last-child {
+  margin-bottom: 0;
+}
+
+.form-label {
+  display: block;
+  font-size: 26rpx;
+  color: #888;
+  margin-bottom: 14rpx;
+}
+
+.form-label::before {
+  content: '';
+  display: inline-block;
+  width: 8rpx;
+  height: 8rpx;
+  background: #00C853;
+  border-radius: 50%;
+  margin-right: 8rpx;
+  vertical-align: middle;
+}
+
+/* 选择器 */
+.picker-show {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22rpx 28rpx;
+  background: #F7F9FC;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+}
+
+.has-value {
+  color: #333;
+}
+
+.placeholder {
+  color: #999;
+}
+
+.arrow {
+  font-size: 36rpx;
+  color: #CCC;
+}
+
+/* 输入框 */
+.input-field {
+  padding: 22rpx 28rpx;
+  background: #F7F9FC;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.input-hint {
+  font-size: 22rpx;
+  color: #BBB;
+  text-align: right;
+  margin-top: 8rpx;
+}
+
+/* 价格输入 */
+.price-input-wrapper {
+  display: flex;
+  align-items: center;
+  padding: 22rpx 28rpx;
+  background: #F7F9FC;
+  border-radius: 16rpx;
+}
+
+.money-symbol {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #FF5252;
+  margin-right: 16rpx;
+}
+
+.price-input {
+  flex: 1;
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+/* 位置输入 */
+.location-input-wrapper {
+  display: flex;
+  gap: 16rpx;
+  align-items: center;
+}
+
+.location-input {
+  flex: 1;
+}
+
+.location-btn {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 20rpx 28rpx;
+  background: linear-gradient(135deg, #00C853 0%, #00E676 100%);
+  color: #fff;
+  border-radius: 16rpx;
+  font-size: 26rpx;
+}
+
+.location-btn .btn-text {
+  font-size: 26rpx;
+}
+
+/* 地图容器 */
+.map-container {
+  position: relative;
+  margin-top: 16rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+.map {
+  width: 100%;
+  height: 300rpx;
+}
+
+.map-hint {
+  position: absolute;
+  bottom: 16rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8rpx 24rpx;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+}
+
+/* 地图占位 */
+.map-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60rpx 0;
+  background: #F7F9FC;
+  border-radius: 16rpx;
+  border: 2rpx dashed #CCC;
+}
+
+.placeholder-icon {
+  font-size: 80rpx;
+  margin-bottom: 16rpx;
+  opacity: 0.5;
+}
+
+.placeholder-text {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 8rpx;
+}
+
+.placeholder-hint {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 文本域 */
+.textarea-field {
+  width: 100%;
+  height: 180rpx;
+  padding: 22rpx 28rpx;
+  background: #F7F9FC;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  color: #333;
+  line-height: 1.6;
+  box-sizing: border-box;
+}
+
+.textarea-hint {
+  font-size: 22rpx;
+  color: #BBB;
+  text-align: right;
+  margin-top: 8rpx;
+}
+
+/* 图片上传 */
+.images-upload {
+  padding: 0;
+}
+
+.image-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18rpx;
+}
+
+.image-item {
+  position: relative;
+  width: 180rpx;
+  height: 180rpx;
+}
+
+.image-item image {
+  width: 100%;
+  height: 100%;
+  border-radius: 16rpx;
+}
+
+.remove-btn {
+  position: absolute;
+  top: -14rpx;
+  right: -14rpx;
+  width: 44rpx;
+  height: 44rpx;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+}
+
+.add-image-btn {
+  width: 180rpx;
+  height: 180rpx;
+  background: #F7F9FC;
+  border: 2rpx dashed #CCC;
+  border-radius: 16rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.add-icon {
+  font-size: 64rpx;
+  color: #CCC;
+  line-height: 1;
+}
+
+.add-text {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 8rpx;
+}
+
+/* 发布按钮 */
+.submit-btn {
+  width: 100%;
+  padding: 28rpx 0;
+  background: linear-gradient(135deg, #00C853 0%, #00E676 100%);
+  color: #fff;
+  border-radius: 44rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  box-shadow: 0 8rpx 32rpx rgba(0, 200, 83, 0.25);
+  margin-top: 16rpx;
+  margin-bottom: 40rpx;
+}
+
+.submit-btn::after {
+  border: none;
+}
+
+.btn-text {
+  letter-spacing: 4rpx;
+}

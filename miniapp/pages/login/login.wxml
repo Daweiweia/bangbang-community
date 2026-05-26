@@ -1,0 +1,50 @@
+<view class="login-page">
+  <!-- 背景装饰 -->
+  <view class="bg-decoration">
+    <view class="circle circle-1"></view>
+    <view class="circle circle-2"></view>
+    <view class="circle circle-3"></view>
+  </view>
+
+  <!-- Logo区域 -->
+  <view class="logo-section">
+    <view class="logo-wrapper">
+      <text class="logo-icon">🤝</text>
+    </view>
+    <text class="app-name">帮帮社区</text>
+    <text class="app-slogan">邻里互助，共享美好生活</text>
+  </view>
+
+  <!-- 登录说明 -->
+  <view class="desc-section">
+    <view class="desc-item">
+      <text class="desc-icon">🔒</text>
+      <text class="desc-text">微信授权，安全便捷</text>
+    </view>
+    <view class="desc-item">
+      <text class="desc-icon">👤</text>
+      <text class="desc-text">发布任务，接单赚钱</text>
+    </view>
+    <view class="desc-item">
+      <text class="desc-icon">⭐</text>
+      <text class="desc-text">信用累积，权益升级</text>
+    </view>
+  </view>
+
+  <!-- 登录按钮 -->
+  <view class="action-section">
+    <button 
+      class="login-btn {{loading ? 'loading' : ''}}" 
+      bindtap="onLogin"
+      disabled="{{loading}}">
+      <image wx:if="{{loading}}" class="loading-icon" src="/assets/loading.gif" />
+      <text wx:else>微信一键登录</text>
+    </button>
+    <view class="agreement-hint">
+      登录即表示同意
+      <text class="link" bindtap="showAgreement">《用户协议》</text>
+      和
+      <text class="link" bindtap="showPrivacy">《隐私政策》</text>
+    </view>
+  </view>
+</view>

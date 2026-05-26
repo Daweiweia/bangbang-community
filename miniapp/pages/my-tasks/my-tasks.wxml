@@ -1,0 +1,102 @@
+<view class="page">
+  <!-- 顶部标签栏 -->
+  <view class="tabs-header">
+    <view class="tabs">
+      <view 
+        class="tab-item {{activeTab === 'published' ? 'active' : ''}}" 
+        bindtap="onTabTap" 
+        data-tab="published">
+        <text>我发布的</text>
+      </view>
+      <view 
+        class="tab-item {{activeTab === 'accepted' ? 'active' : ''}}" 
+        bindtap="onTabTap" 
+        data-tab="accepted">
+        <text>我接单的</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 任务列表 -->
+  <scroll-view class="task-list" scroll-y="true">
+    <!-- 我发布的 -->
+    <block wx:if="{{activeTab === 'published'}}">
+      <view wx:for="{{publishedTasks}}" wx:key="id" class="task-card" bindtap="goToDetail" data-id="{{item.id}}">
+        <view class="card-top">
+          <view class="card-left">
+            <view class="category-tag">
+              <text>{{item.category_name}}</text>
+            </view>
+            <view class="task-title">{{item.title}}</view>
+            <view class="task-desc text-ellipsis">{{item.description}}</view>
+          </view>
+          <view class="card-right">
+            <text class="price">¥{{item.price}}</text>
+          </view>
+        </view>
+        <view class="card-bottom">
+          <view class="task-info">
+            <text class="time">{{item.created_at}}</text>
+          </view>
+          <view class="status-badge status-{{item.status}}">
+            <text>{{item.status === 1 ? '待接单' : item.status === 2 ? '已接单' : item.status === 3 ? '进行中' : item.status === 4 ? '待确认' : item.status === 5 ? '已完成' : '已取消'}}</text>
+          </view>
+        </view>
+        <!-- 操作按钮 -->
+        <view class="action-buttons" wx:if="{{item.status === 4}}">
+          <view class="action-btn confirm-btn" bindtap="onConfirm" catchtap="true" data-id="{{item.id}}">
+            <text>确认完成</text>
+          </view>
+        </view>
+        <view class="action-buttons" wx:if="{{item.status === 1}}">
+          <view class="action-btn cancel-btn" bindtap="onCancel" catchtap="true" data-id="{{item.id}}">
+            <text>取消任务</text>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <!-- 我接单的 -->
+    <block wx:if="{{activeTab === 'accepted'}}">
+      <view wx:for="{{acceptedTasks}}" wx:key="id" class="task-card" bindtap="goToDetail" data-id="{{item.id}}">
+        <view class="card-top">
+          <view class="card-left">
+            <view class="category-tag">
+              <text>{{item.category_name}}</text>
+            </view>
+            <view class="task-title">{{item.title}}</view>
+            <view class="task-desc text-ellipsis">{{item.description}}</view>
+          </view>
+          <view class="card-right">
+            <text class="price">¥{{item.price}}</text>
+          </view>
+        </view>
+        <view class="card-bottom">
+          <view class="task-info">
+            <text class="publisher">发布者: {{item.publisher_name}}</text>
+          </view>
+          <view class="status-badge status-{{item.status}}">
+            <text>{{item.status === 1 ? '待接单' : item.status === 2 ? '已接单' : item.status === 3 ? '进行中' : item.status === 4 ? '待确认' : item.status === 5 ? '已完成' : '已取消'}}</text>
+          </view>
+        </view>
+        <!-- 接单者操作 -->
+        <view class="action-buttons" wx:if="{{item.status === 3}}">
+          <view class="action-btn complete-btn" bindtap="onComplete" catchtap="true" data-id="{{item.id}}">
+            <text>完成并上传凭证</text>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <!-- 空状态 -->
+    <view wx:if="{{!loading && ((activeTab === 'published' && publishedTasks.length === 0) || (activeTab === 'accepted' && acceptedTasks.length === 0))}}" class="empty-state">
+      <image src="/assets/empty.png" mode="aspectFit" />
+      <text class="empty-text">{{activeTab === 'published' ? '还没有发布任务' : '还没有接过单'}}</text>
+    </view>
+
+    <!-- 加载状态 -->
+    <view class="loading-more" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+  </scroll-view>
+</view>

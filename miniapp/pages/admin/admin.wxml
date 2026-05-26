@@ -1,0 +1,126 @@
+<view class="admin-page">
+  <!-- 顶部标题 -->
+  <view class="admin-header">
+    <text class="admin-title">🏠 管理后台</text>
+    <text class="admin-sub">帮帮社区 · 运营管理</text>
+  </view>
+
+  <!-- 统计卡片 -->
+  <view class="stats-grid">
+    <view class="stat-card">
+      <text class="stat-num">{{stats.users || 0}}</text>
+      <text class="stat-label">用户数</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-num">{{stats.tasks || 0}}</text>
+      <text class="stat-label">任务数</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-num">{{stats.completed || 0}}</text>
+      <text class="stat-label">已完成</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-num">{{stats.pending || 0}}</text>
+      <text class="stat-label">待接单</text>
+    </view>
+    <view class="stat-card wide">
+      <text class="stat-num">¥{{stats.revenue || 0}}</text>
+      <text class="stat-label">累计交易额</text>
+    </view>
+  </view>
+
+  <!-- 标签切换 -->
+  <view class="tab-bar">
+    <view 
+      class="tab {{currentTab === 'users' ? 'active' : ''}}" 
+      bindtap="onTabChange"
+      data-tab="users">用户管理</view>
+    <view 
+      class="tab {{currentTab === 'tasks' ? 'active' : ''}}" 
+      bindtap="onTabChange"
+      data-tab="tasks">任务管理</view>
+    <view 
+      class="tab {{currentTab === 'orders' ? 'active' : ''}}" 
+      bindtap="onTabChange"
+      data-tab="orders">订单管理</view>
+  </view>
+
+  <!-- 搜索栏（用户/任务tab） -->
+  <view class="search-bar" wx:if="{{currentTab !== 'orders'}}">
+    <input 
+      class="search-input" 
+      placeholder="搜索..." 
+      bindconfirm="onSearch"
+      bindinput="onSearchInput"
+      value="{{keyword}}" />
+    <view class="search-btn" bindtap="onSearch">搜索</view>
+  </view>
+
+  <!-- 用户列表 -->
+  <scroll-view wx:if="{{currentTab === 'users'}}" class="list-container" scroll-y="true" bindscrolltolower="onReachBottom">
+    <view class="list-item" wx:for="{{list}}" wx:key="id">
+      <view class="item-left">
+        <image class="item-avatar" src="{{item.avatar_url || '/assets/default-avatar.png'}}" />
+        <view class="item-info">
+          <text class="item-name">{{item.nickname || '未知'}}</text>
+          <text class="item-meta">ID:{{item.id}} · 信用 {{item.credit_score || 0}}</text>
+          <text class="item-meta">注册: {{item.created_at}}</text>
+        </view>
+      </view>
+      <view class="item-right">
+        <view class="status-badge {{item.status === 1 ? 'active' : 'banned'}}">
+          <text>{{item.status === 1 ? '正常' : '禁用'}}</text>
+        </view>
+        <view class="action-btns">
+          <view wx:if="{{item.status === 1}}" class="action-btn danger" bindtap="onToggleUserStatus" data-id="{{item.id}}" data-status="0">禁用</view>
+          <view wx:else class="action-btn success" bindtap="onToggleUserStatus" data-id="{{item.id}}" data-status="1">启用</view>
+        </view>
+      </view>
+    </view>
+    <view class="loading-more" wx:if="{{loading}}"><text>加载中...</text></view>
+    <view class="no-more" wx:elif="{{!hasMore}}"><text>— 没有更多 —</text></view>
+  </scroll-view>
+
+  <!-- 任务列表 -->
+  <scroll-view wx:if="{{currentTab === 'tasks'}}" class="list-container" scroll-y="true" bindscrolltolower="onReachBottom">
+    <view class="list-item" wx:for="{{list}}" wx:key="id">
+      <view class="item-left">
+        <view class="item-info">
+          <text class="item-name">{{item.title}}</text>
+          <text class="item-meta">{{item.category_name}} · ¥{{item.price}}</text>
+          <text class="item-meta">发布者: {{item.publisher_name}}</text>
+        </view>
+      </view>
+      <view class="item-right">
+        <view class="status-badge status-{{item.status}}">
+          <text>{{statusMap[item.status]}}</text>
+        </view>
+        <view class="action-btns">
+          <view wx:if="{{item.status === 1}}" class="action-btn danger" bindtap="onToggleTaskStatus" data-id="{{item.id}}" data-status="6">下架</view>
+        </view>
+      </view>
+    </view>
+    <view class="loading-more" wx:if="{{loading}}"><text>加载中...</text></view>
+    <view class="no-more" wx:elif="{{!hasMore}}"><text>— 没有更多 —</text></view>
+  </scroll-view>
+
+  <!-- 订单列表 -->
+  <scroll-view wx:if="{{currentTab === 'orders'}}" class="list-container" scroll-y="true" bindscrolltolower="onReachBottom">
+    <view class="list-item" wx:for="{{list}}" wx:key="id">
+      <view class="item-left">
+        <view class="item-info">
+          <text class="item-name">{{item.task_title || '任务' + item.task_id}}</text>
+          <text class="item-meta">{{item.publisher_name}} → {{item.receiver_name}}</text>
+          <text class="item-meta">¥{{item.amount}} · {{item.created_at}}</text>
+        </view>
+      </view>
+      <view class="item-right">
+        <view class="status-badge status-{{item.status}}">
+          <text>{{orderStatusMap[item.status]}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="loading-more" wx:if="{{loading}}"><text>加载中...</text></view>
+    <view class="no-more" wx:elif="{{!hasMore}}"><text>— 没有更多 —</text></view>
+  </scroll-view>
+</view>

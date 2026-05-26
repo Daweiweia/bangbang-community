@@ -1,0 +1,119 @@
+<view class="page">
+  <!-- 顶部搜索区域 -->
+  <view class="header">
+    <view class="search-bar">
+      <text class="search-icon">🔍</text>
+      <input class="search-input" placeholder="搜索任务..." bindconfirm="onSearch" confirm-type="search" />
+    </view>
+  </view>
+
+  <!-- 分类横向滚动 -->
+  <scroll-view class="category-scroll" scroll-x="true">
+    <view class="category-list">
+      <view 
+        class="category-item {{currentCategory === null ? 'active' : ''}}" 
+        bindtap="onCategoryTap"
+        data-id="">
+        <text>全部</text>
+      </view>
+      <view 
+        wx:for="{{categories}}" 
+        wx:key="id"
+        class="category-item {{currentCategory === item.id ? 'active' : ''}}" 
+        bindtap="onCategoryTap"
+        data-id="{{item.id}}">
+        <text class="cat-icon">{{item.icon}}</text>
+        <text class="cat-name">{{item.name}}</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 任务统计 -->
+  <view class="stats-bar">
+    <view class="stat-item">
+      <text class="stat-num">{{total}}</text>
+      <text class="stat-label">个任务</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-num">{{categories.length}}</text>
+      <text class="stat-label">个分类</text>
+    </view>
+    <view class="publish-btn" bindtap="goToPublish">
+      <text>发布任务</text>
+    </view>
+  </view>
+
+  <!-- 任务列表 -->
+  <scroll-view class="task-list" scroll-y="true" bindscrolltolower="onReachBottom">
+    <block wx:if="{{tasks.length > 0}}">
+      <view 
+        class="task-card" 
+        wx:for="{{tasks}}" 
+        wx:key="id"
+        bindtap="goToTaskDetail"
+        data-id="{{item.id}}">
+        
+        <!-- 卡片头部：分类+价格 -->
+        <view class="card-header">
+          <view class="category-tag">
+            <text>{{item.category_name}}</text>
+          </view>
+          <view class="price-tag">
+            <text class="price">¥{{item.price}}</text>
+          </view>
+        </view>
+
+        <!-- 任务标题 -->
+        <view class="card-title">{{item.title}}</view>
+
+        <!-- 任务描述 -->
+        <view class="card-desc">{{item.description}}</view>
+
+        <!-- 图片预览 -->
+        <view class="card-images" wx:if="{{item.images && item.images.length > 0}}">
+          <block wx:for="{{item.images}}" wx:for-item="imgItem" wx:key="index">
+            <image src="{{imgItem}}" mode="aspectFill" class="preview-img" />
+          </block>
+        </view>
+
+        <!-- 卡片底部 -->
+        <view class="card-footer">
+          <view class="user-info">
+            <image class="avatar-sm" src="{{item.publisher_avatar || '/assets/default-avatar.png'}}" />
+            <text class="username">{{item.publisher_name}}</text>
+            <view class="credit-badge">
+              <text>⭐ {{item.publisher_credit}}</text>
+            </view>
+          </view>
+          <view class="task-meta">
+            <text class="time">{{item.created_at}}</text>
+          </view>
+        </view>
+
+        <!-- 状态标签 -->
+        <view class="status-badge status-{{item.status}}">
+          <text>{{item.status === 1 ? '待接单' : item.status === 2 ? '已接单' : item.status === 3 ? '进行中' : item.status === 4 ? '待确认' : '已完成'}}</text>
+        </view>
+      </view>
+    </block>
+
+    <!-- 空状态 -->
+    <view wx:else class="empty-state">
+      <text class="empty-icon">📭</text>
+      <text class="empty-text">暂无任务</text>
+      <text class="empty-hint">试试其他分类或发布新任务</text>
+      <view class="empty-btn" bindtap="goToPublish">
+        <text>发布任务</text>
+      </view>
+    </view>
+
+    <!-- 加载更多 -->
+    <view class="loading-more" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+    <view class="no-more" wx:if="{{!hasMore && tasks.length > 0}}">
+      <text>— 没有更多了 —</text>
+    </view>
+  </scroll-view>
+</view>
