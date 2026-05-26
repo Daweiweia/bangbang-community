@@ -71,6 +71,29 @@ Page({
     wx.navigateTo({ url: '/pages/notifications/notifications' });
   },
   
+  // 退出登录
+  onLogout() {
+    wx.showModal({
+      title: '确认退出',
+      content: '确定要退出登录吗？',
+      success: (res) => {
+        if (res.confirm) {
+          app.globalData.token = null;
+          app.globalData.userInfo = null;
+          wx.removeStorageSync('token');
+          wx.removeStorageSync('userInfo');
+          this.setData({
+            userInfo: null,
+            stats: { publishCount: 0, acceptCount: 0, balance: 0 },
+            unreadCount: 0
+          });
+          wx.showToast({ title: '已退出', icon: 'success' });
+        }
+      }
+    });
+  },
+
+
   // 跳转设置
   goToSettings() {
     wx.showToast({ title: '功能开发中', icon: 'none' });

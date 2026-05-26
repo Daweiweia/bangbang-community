@@ -25,17 +25,28 @@ Page({
   
   onLoad() {
     this.loadCategories();
+    // 兜底：500ms 后若仍为空则重试一次
+    setTimeout(() => {
+      if (this.data.categories.length === 0) {
+        console.warn('[分类] 超时为空，重试...');
+        this.loadCategories();
+      }
+    }, 500);
     this.getCurrentLocation();
   },
   
   async loadCategories() {
     try {
       const res = await app.request({ url: '/categories' });
-      if (res.code === 0 && res.data.length > 0) {
+      console.log('[分类] API返回:', res);
+      if (res.code === 0 && Array.isArray(res.data) && res.data.length > 0) {
         this.setData({ categories: res.data });
+        console.log('[分类] 加载成功:', res.data.length, '条');
+      } else {
+        console.warn('[分类] 数据为空或格式异常:', res);
       }
     } catch (err) {
-      console.error('加载分类失败', err);
+      console.error('[分类] 加载失败', err);
     }
   },
   
@@ -49,8 +60,8 @@ Page({
           region: []
         });
       },
-      fail: () => {
-        console.log('获取定位失败，使用默认位置');
+      fail: (err) => {
+        console.warn('获取定位失败，使用默认位置', err);
       }
     });
   },
@@ -65,22 +76,57 @@ Page({
   },
   
   onTitleInput(e) {
-    this.setData('formData.title', e.detail.value);
+    this.updateField('formData.title', e.detail.value);
   },
   
   onDescInput(e) {
-    this.setData('formData.description', e.detail.value);
+    this.updateField('formData.description', e.detail.value);
   },
   
   onPriceInput(e) {
-    this.setData('formData.price', e.detail.value);
+    this.updateField('formData.price', e.detail.value);
   },
   
   onLocationInput(e) {
-    this.setData('formData.location', e.detail.value);
+    this.updateField('formData.location', e.detail.value);
   },
   
   chooseLocation() {
+    // 先检查定位权限
+    wx.getSetting({
+      success: (res) => {
+        if (!res.authSetting['scope.userLocation']) {
+          // 未授权，发起授权申请
+          wx.authorize({
+            scope: 'scope.userLocation',
+            success: () => {
+              this._doChooseLocation();
+            },
+            fail: () => {
+              // 用户拒绝，引导去设置页开启
+              wx.showModal({
+                title: '需要位置权限',
+                content: '请在设置中开启位置权限，以便选择任务位置',
+                confirmText: '去设置',
+                success: (modal) => {
+                  if (modal.confirm) {
+                    wx.openSetting();
+                  }
+                }
+              });
+            }
+          });
+        } else {
+          this._doChooseLocation();
+        }
+      },
+      fail: () => {
+        this._doChooseLocation();
+      }
+    });
+  },
+
+  _doChooseLocation() {
     wx.chooseLocation({
       success: (res) => {
         this.setData({
@@ -99,12 +145,21 @@ Page({
             title: res.name || '任务地点'
           }]
         });
+      },
+      fail: (err) => {
+        console.error('选择位置失败', err);
+        wx.showToast({ title: '请在开发工具顶部开启位置模拟', icon: 'none', duration: 3000 });
       }
     });
   },
   
   toggleMap() {
     this.setData({ showMap: !this.data.showMap });
+  },
+
+  onMapTap() {
+    // 点击地图打开原生位置选择器
+    this.chooseLocation();
   },
   
   chooseImage() {
@@ -126,6 +181,21 @@ Page({
   },
   
   async submit() {
+    // 先检查登录
+    if (!app.globalData.token) {
+      wx.showModal({
+        title: '请先登录',
+        content: '登录后才能发布任务，是否去登录？',
+        confirmText: '去登录',
+        success: (res) => {
+          if (res.confirm) {
+            wx.navigateTo({ url: '/pages/login/login' });
+          }
+        }
+      });
+      return;
+    }
+
     const { category_id, title, description, price, location } = this.data.formData;
     
     if (!category_id || !title || !price) {
@@ -173,7 +243,7 @@ Page({
     }
   },
   
-  setData(key, value) {
+  updateField(key, value) {
     const data = {};
     data[key] = value;
     this.setData(data);

@@ -43,6 +43,12 @@
       }
     ]
   },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于发布任务时选择任务位置"
+    }
+  },
+  "requiredPrivateInfos": ["chooseLocation", "getLocation"],
   "networkTimeout": {
     "request": 10000,
     "downloadFile": 10000

@@ -34,6 +34,7 @@ App({
         data: options.data || {},
         header,
         success(res) {
+  
           if (res.statusCode === 200) {
             resolve(res.data);
           } else {

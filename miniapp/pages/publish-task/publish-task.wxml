@@ -63,16 +63,15 @@
       
       <!-- 地图 -->
       <view class="map-container" wx:if="{{showMap || formData.latitude}}">
-        <map 
+        <map
           class="map"
-          latitude="{{latitude}}" 
-          longitude="{{longitude}}" 
+          latitude="{{latitude}}"
+          longitude="{{longitude}}"
           scale="{{scale}}"
           markers="{{markers}}"
-          enable-scroll="0"
-          enable-zoom="0"
+          bindtap="onMapTap"
         />
-        <view class="map-hint">点击地图可调整位置</view>
+        <view class="map-hint">点击地图重新选择位置</view>
       </view>
       
       <view class="map-placeholder" wx:else bindtap="chooseLocation">
