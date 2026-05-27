@@ -1,93 +1,124 @@
-# 社区互助接单平台
+# 帮帮社区 · 社区互助接单平台
 
-微信小程序 + Node.js 后端
+> 微信小程序 + Express.js 后端 + MySQL
 
-## 项目结构
+---
+
+## 📁 项目结构
 
 ```
-微信小程序/
-├── server/                 # 后端服务
-│   ├── src/
-│   │   ├── config/        # 数据库配置
-│   │   ├── routes/         # API路由
-│   │   │   ├── users.js           # 用户相关
-│   │   │   ├── tasks.js           # 任务相关
-│   │   │   ├── orders.js          # 订单相关
-│   │   │   ├── categories.js      # 分类
-│   │   │   ├── messages.js        # 私信
-│   │   │   └── notifications.js   # 通知
-│   │   └── index.js        # 入口文件
-│   ├── package.json
-│   └── .env
-│
-└── miniapp/                # 微信小程序前端
-    ├── src/
-    │   ├── app.js          # 全局配置
-    │   ├── app.json        # 页面配置
-    │   ├── pages/
-    │   │   ├── index/              # 首页（任务大厅）
-    │   │   ├── task-detail/        # 任务详情
-    │   │   ├── publish-task/       # 发布任务
-    │   │   ├── my-tasks/           # 我的任务
-    │   │   ├── my-orders/          # 订单管理
-    │   │   ├── profile/            # 个人中心
-    │   │   └── chat/               # 聊天
-    │   └── assets/
-    └── package.json
+bangbang-community/
+├── server/                    # Node.js 后端服务
+│   └── src/
+│       ├── config/            # 数据库连接池配置
+│       ├── routes/            # API 路由
+│       │   ├── users.js       # 用户（登录/资料/余额）
+│       │   ├── tasks.js       # 任务（发布/接单/列表/详情）
+│       │   ├── orders.js      # 订单（创建/完成/取消）
+│       │   ├── categories.js  # 任务分类
+│       │   ├── reviews.js     # 评价（四维评分 + 信用分更新）
+│       │   ├── messages.js    # 私信对话
+│       │   ├── notifications.js # 通知消息
+│       │   └── admin.js       # 后台管理（统计/用户/任务/订单）
+│       └── index.js           # 入口
+├── miniapp/                   # 微信小程序前端
+│   ├── pages/
+│   │   ├── index/             # 首页（任务大厅 + 分类筛选）
+│   │   ├── category-list/     # 分类任务列表
+│   │   ├── task-detail/       # 任务详情 + 接单/联系发布者
+│   │   ├── publish-task/      # 发布任务（地图选位/分类/图片）
+│   │   ├── my-tasks/          # 我的任务（发布中/已完成 Tab）
+│   │   ├── my-orders/         # 订单管理（进行中/已完成 Tab）
+│   │   ├── notifications/     # 通知列表（支持标记已读）
+│   │   ├── review/            # 评价页（四维评分）
+│   │   ├── chat/              # 聊天页（对话气泡）
+│   │   ├── login/             # 登录页（微信一键登录）
+│   │   ├── profile/           # 个人中心（信息卡/余额/退出）
+│   │   └── admin/             # 管理后台（统计/用户/任务/订单）
+│   └── app.js                 # 全局配置 + baseUrl
+└── schema.sql                 # MySQL 建表脚本（7张表）
+```
 
-## 数据库
+---
 
-MySQL: community_helper
+## ✅ 功能进度
 
-### 表结构
-- users          # 用户表
-- task_category  # 任务分类
-- tasks          # 任务表
-- orders         # 订单表
-- reviews        # 评价表
-- messages       # 私信表
-- notifications  # 通知表
+| 模块 | 状态 | 说明 |
+|------|------|------|
+| 用户登录 | ✅ | 微信登录，JWT token |
+| 任务发布 | ✅ | 地图选位 + 分类 + 图片上传占位 |
+| 任务大厅 | ✅ | 分类筛选 + 列表 + 详情 |
+| 接单功能 | ✅ | 状态流转：待接单→已接单→进行中→待确认→已完成 |
+| 订单管理 | ✅ | 发布者/接单者双视角，Tab 切换 |
+| 评价系统 | ✅ | 四维评分（综合/准时/完成度/态度）+ 文字评价 + 信用分更新 |
+| 通知系统 | ✅ | 列表 + 标记已读 |
+| 私信聊天 | ✅ | 路由已完成，前端聊天页已完成 |
+| 后台管理 | ✅ | 统计/用户/任务/订单 四个 Tab |
+| 地图定位 | ✅ | chooseLocation 选位 + 权限引导 |
+| 登录拦截 | ✅ | 未登录禁止发布任务 |
+| 数据库 | ✅ | 7张表完整建表脚本 + 初始分类数据 |
+| 支付系统 | 🚧 | 预留字段，未接入 |
+| 图片上传 | 🚧 | 占位假数据，待接文件存储 |
+| 订阅消息 | 🚧 | 微信模板消息待配置 |
 
-## 快速开始
+---
 
-### 1. 启动后端
+## 🗄️ 数据库
+
+**数据库名**: `community_helper`（utf8mb4）
+
+| 表名 | 说明 |
+|------|------|
+| `users` | 用户（openid/昵称/头像/信用分/余额） |
+| `task_category` | 任务分类（帮跑腿/帮搬家/帮照顾/帮学习/帮维修/帮其他） |
+| `tasks` | 任务（标题/描述/价格/位置/状态/浏览数） |
+| `orders` | 订单（关联任务/发布者/接单者/金额/状态） |
+| `reviews` | 评价（四维评分 + 文字） |
+| `messages` | 私信消息 |
+| `notifications` | 系统通知 |
+
+---
+
+## 🚀 快速开始
+
+### 1. 建数据库
+```bash
+mysql -u root -p < server/schema.sql
+```
+
+### 2. 启动后端
 ```bash
 cd server
 npm install
 npm start
+# 监听端口 3000
 ```
 
-### 2. 配置并启动小程序
-- 使用微信开发者工具导入 miniapp 目录
-- 修改 app.js 中的 baseUrl 为实际后端地址
-
-## API 接口
-
-| 方法 | 路径 | 说明 |
-|------|------|------|
-| POST | /api/users/login | 微信登录 |
-| GET  | /api/users/profile | 获取用户信息 |
-| GET  | /api/categories | 获取分类列表 |
-| GET  | /api/tasks | 获取任务列表 |
-| POST | /api/tasks | 发布任务 |
-| GET  | /api/tasks/:id | 任务详情 |
-| POST | /api/tasks/:id/accept | 接单 |
-| GET  | /api/orders | 订单列表 |
-| POST | /api/orders/:id/review | 评价 |
-| GET  | /api/notifications | 通知列表 |
-
-## 功能清单
-
-- [x] 用户注册登录
-- [x] 任务发布
-- [x] 任务大厅
-- [x] 接单抢单
-- [x] 订单管理
-- [x] 评价系统
-- [ ] 支付系统
-- [ ] 地图定位
-- [ ] 后台管理
+### 3. 启动小程序
+- 用微信开发者工具导入 `miniapp/` 目录
+- 修改 `miniapp/app.js` 中的 `baseUrl` 为本机 IP（如 `http://192.168.x.x:3000`）
+- 填入真实 `wxAppId` + `wxAppSecret`（目前用测试号）
 
 ---
 
-创建时间: 2026-05-22
+## 🌐 待接入
+
+- [ ] 填入真实微信 `AppID` + `AppSecret`（`server/.env`）
+- [ ] 微信支付（需商户号）
+- [ ] 图片上传（当前为假数据，需接 OSS/七牛等文件存储）
+- [ ] 订阅消息（微信模板消息配置 `TEMPLATE_ID`）
+
+---
+
+## 📌 规划中
+
+- 🛡️ 任务资金托管（平台担保交易）
+- 🏅 信用等级体系（Lv.1 ~ Lv.10）
+- 📍 智能任务推荐（位置 + 技能标签）
+- 📸 任务完成打卡（拍照 + 时间戳 + 定位）
+
+---
+
+**仓库**: https://github.com/Daweiweia/bangbang-community
+**创建时间**: 2026-05-22
+**最后更新**: 2026-05-27
